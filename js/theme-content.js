@@ -54,12 +54,6 @@ function swapTerrain() {
   function initThemeToggle() {
     const themeToggle = document.querySelector('[data-theme-toggle]');
   
-    const systemTheme = window.matchMedia('(prefers-color-scheme: light)');
-  
-    function getSystemTheme() {
-      return systemTheme.matches ? 'light' : 'dark';
-    }
-  
     function getCurrentTheme() {
       const savedTheme = localStorage.getItem('kf-theme');
   
@@ -74,7 +68,7 @@ function swapTerrain() {
         return currentTheme;
       }
   
-      return getSystemTheme();
+      return 'dark';
     }
 
     function applyTheme(theme, shouldSave = true) {
@@ -102,7 +96,7 @@ function swapTerrain() {
     }
 
     const savedTheme = localStorage.getItem('kf-theme');
-    const initialTheme = savedTheme || getSystemTheme();
+    const initialTheme = savedTheme === 'light' ? 'light' : 'dark';
 
     applyTheme(initialTheme, false);
 
@@ -123,17 +117,6 @@ function swapTerrain() {
         });
       });
     }
-
-    systemTheme.addEventListener('change', event => {
-      const savedTheme = localStorage.getItem('kf-theme');
-
-      if (!savedTheme) {
-        const newTheme = event.matches ? 'light' : 'dark';
-        applyTheme(newTheme, false);
-        swapTerrain(newTheme);
-        swapFavicon(newTheme);
-      }
-    });
   }
 
   function playThemeWipe(nextTheme, onMidpoint) {
