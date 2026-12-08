@@ -3325,31 +3325,6 @@ function getCurrentTheme() {
       );
     }
   );
-
-  systemTheme.addEventListener(
-    'change',
-    event => {
-      const savedTheme =
-        localStorage.getItem(
-          'kf-theme'
-        );
-
-      if (!savedTheme) {
-        const newTheme =
-          event.matches
-            ? 'light'
-            : 'dark';
-
-        applyTheme(
-          newTheme,
-          false
-        );
-
-        swapTerrain();
-        swapFavicon(newTheme);
-      }
-    }
-  );
 }
 
 
